@@ -1,0 +1,33 @@
+{
+  "World": [
+    "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "https://www.aljazeera.com/xml/rss/all.xml",
+    "https://www.theguardian.com/world/rss",
+    "https://feeds.npr.org/1004/rss.xml",
+    "https://rss.dw.com/rdf/rss-en-world"
+  ],
+  "India": [
+    "https://www.thehindu.com/news/national/feeder/default.rss",
+    "https://indianexpress.com/section/india/feed/",
+    "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml"
+  ],
+  "Business & Markets": [
+    "https://www.cnbc.com/id/100727362/device/rss/rss.html",
+    "https://feeds.bbci.co.uk/news/business/rss.xml",
+    "https://www.livemint.com/rss/markets"
+  ],
+  "Technology & AI": [
+    "https://techcrunch.com/feed/",
+    "https://www.theverge.com/rss/index.xml",
+    "https://feeds.arstechnica.com/arstechnica/index",
+    "https://venturebeat.com/category/ai/feed/"
+  ],
+  "Science": [
+    "https://www.sciencedaily.com/rss/top/science.xml",
+    "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"
+  ],
+  "Sports": [
+    "https://feeds.bbci.co.uk/sport/rss.xml",
+    "https://www.espncricinfo.com/rss/content/story/feeds/0.xml"
+  ]
+}

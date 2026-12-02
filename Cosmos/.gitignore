@@ -1,0 +1,7 @@
+backend/.env
+backend/credentials.json
+backend/data/
+backend/.venv/
+desktop/node_modules/
+__pycache__/
+*.pyc

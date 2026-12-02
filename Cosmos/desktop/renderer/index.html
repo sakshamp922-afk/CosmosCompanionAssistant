@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src ws://127.0.0.1:* http://127.0.0.1:*; media-src 'self' blob: http://127.0.0.1:*">
+<title>Cosmos</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="robot">
+  <canvas id="robot"></canvas>
+  <div id="fx"></div>
+  <div id="zzz"><span>z</span><span>z</span><span>Z</span></div>
+  <div id="badge" class="badge hidden" title="Emails that need you">✉<span>0</span></div>
+  <div id="chip" class="chip hidden"></div>
+  <div id="bubble" class="bubble hidden">
+    <button id="bubble-close" title="Close">×</button>
+    <div id="bubble-header" class="hidden"></div>
+    <div id="bubble-content"></div>
+    <div id="bubble-actions"></div>
+  </div>
+  <form id="ask" class="hidden" autocomplete="off">
+    <input id="ask-input" placeholder="Ask Cosmos anything…" maxlength="1000">
+    <button type="submit" title="Send">➤</button>
+  </form>
+  <script src="dist/bundle.js"></script>
+</body>
+</html>

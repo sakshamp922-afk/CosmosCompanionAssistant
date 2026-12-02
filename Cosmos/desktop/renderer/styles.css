@@ -1,0 +1,69 @@
+:root { --accent: #ff8a6b; --ink: #1d2140; --muted: #5d6385; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; user-select: none; font-family: "Segoe UI", "Nunito", system-ui, sans-serif; }
+#robot { position: fixed; left: 0; top: 0; }
+
+.hidden { display: none !important; }
+
+/* ---------- speech bubble ---------- */
+.bubble { position: absolute; left: 0; top: 0; max-width: 340px; min-width: 120px; padding: 12px 16px 12px 14px; background: #ffffff; color: var(--ink); border-radius: 18px; border: 2px solid var(--accent); box-shadow: 0 10px 30px rgba(20, 24, 60, 0.28); font-size: 14px; line-height: 1.42; animation: pop .22s cubic-bezier(.2, 1.6, .4, 1); user-select: text; }
+.bubble::after { content: ""; position: absolute; width: 14px; height: 14px; background: #fff; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); left: calc(var(--tail-x, 50%) - 8px); bottom: -9px; }
+.bubble[data-tail="left"]::after { left: -9px; top: 24px; bottom: auto; transform: rotate(135deg); }
+.bubble[data-tail="right"]::after { left: auto; right: -9px; top: 24px; bottom: auto; transform: rotate(-45deg); }
+#bubble-content { max-height: 260px; overflow-y: auto; padding-right: 6px; }
+#bubble-content p { margin: 0 0 6px; }
+#bubble-content p:last-child { margin-bottom: 0; }
+#bubble-content ul { margin: 2px 0 6px; padding-left: 18px; }
+#bubble-content li { margin: 2px 0; }
+#bubble-content a { color: #2f6fe0; text-decoration: none; font-weight: 600; cursor: pointer; }
+#bubble-content code { background: #f0f2fa; border-radius: 5px; padding: 0 4px; font-size: 12.5px; }
+#bubble-content::-webkit-scrollbar { width: 6px; }
+#bubble-content::-webkit-scrollbar-thumb { background: #d5d8ea; border-radius: 6px; }
+#bubble-header { font-size: 11.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; filter: brightness(0.85); }
+#bubble-close { position: absolute; right: 6px; top: 4px; border: 0; background: transparent; color: #9aa0bf; font-size: 17px; cursor: pointer; line-height: 1; padding: 2px 4px; }
+#bubble-close:hover { color: var(--ink); }
+#bubble-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+#bubble-actions:empty { display: none; }
+#bubble-actions button { border: 1.5px solid #d6d9ec; background: #f6f7fd; color: var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 13px; cursor: pointer; }
+#bubble-actions button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+#bubble-actions button.danger { background: #ff5d5d; border-color: #ff5d5d; color: #fff; }
+.inline-ask { display: flex; gap: 6px; width: 100%; }
+.inline-ask input { flex: 1; border: 1.5px solid #d6d9ec; border-radius: 999px; padding: 6px 12px; font-size: 13px; outline: none; }
+.inline-ask input:focus { border-color: var(--accent); }
+.bubble.confirm { border-width: 2.5px; }
+.bubble.notice { border-color: #ffb547; }
+
+@keyframes pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
+.bubble { transform-origin: var(--tail-x, 50%) 100%; }
+
+/* ---------- status chip ---------- */
+.chip { position: absolute; left: 0; top: 0; background: rgba(22, 26, 52, 0.88); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; display: flex; align-items: center; gap: 6px; white-space: nowrap; max-width: 280px; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 4px 14px rgba(0,0,0,.25); pointer-events: none; }
+.chip span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.chip.listening { background: var(--accent); }
+.chip.warn { background: #c9612f; }
+.chip.ok { background: #2c9c6e; }
+.chip .bars { display: inline-flex; gap: 2px; align-items: center; height: 12px; }
+.chip .bars i { width: 3px; background: #fff; border-radius: 2px; animation: bar .7s ease-in-out infinite; }
+.chip .bars i:nth-child(2) { animation-delay: .15s; } .chip .bars i:nth-child(3) { animation-delay: .3s; } .chip .bars i:nth-child(4) { animation-delay: .45s; }
+@keyframes bar { 0%, 100% { height: 3px; } 50% { height: 12px; } }
+.chip .spin { width: 10px; height: 10px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- mail badge ---------- */
+.badge { position: absolute; left: 0; top: 0; background: #ff4d6d; color: #fff; font-size: 13px; font-weight: 800; padding: 3px 8px; border-radius: 999px; box-shadow: 0 4px 12px rgba(255, 77, 109, .45); cursor: pointer; display: flex; gap: 4px; align-items: center; animation: bob 1.6s ease-in-out infinite; }
+.badge span { font-size: 12px; }
+@keyframes bob { 0%, 100% { margin-top: 0; } 50% { margin-top: -4px; } }
+
+/* ---------- ask box ---------- */
+#ask { position: absolute; left: 0; top: 0; display: flex; gap: 6px; background: #fff; border: 2px solid var(--accent); border-radius: 999px; padding: 5px 5px 5px 14px; box-shadow: 0 10px 28px rgba(20,24,60,.28); width: 320px; }
+#ask input { flex: 1; border: 0; outline: none; font-size: 14px; color: var(--ink); background: transparent; }
+#ask button { border: 0; background: var(--accent); color: #fff; border-radius: 50%; width: 32px; height: 32px; font-size: 14px; cursor: pointer; }
+
+/* ---------- sleeping Zzz + particles ---------- */
+#zzz { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .5s; color: #6d74b8; font-weight: 800; font-size: 18px; text-shadow: 0 1px 3px rgba(255,255,255,.8); }
+#zzz.on { opacity: 1; }
+#zzz span { position: absolute; animation: zz 3s ease-in infinite; opacity: 0; }
+#zzz span:nth-child(2) { animation-delay: 1s; font-size: 22px; } #zzz span:nth-child(3) { animation-delay: 2s; font-size: 26px; }
+@keyframes zz { 0% { transform: translate(0, 0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(28px, -60px); opacity: 0; } }
+#fx { position: absolute; inset: 0; pointer-events: none; }
+.particle { position: absolute; font-size: 20px; animation: floatup 1.9s ease-out forwards; opacity: 0; }
+@keyframes floatup { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--dx), -90px) scale(1.15); opacity: 0; } }

@@ -1,0 +1,5 @@
+# Microphone + wake word + offline voice (installed one by one so a failure here doesn't block the rest)
+SpeechRecognition>=3.11
+sounddevice>=0.5
+vosk>=0.3.45
+pyttsx3>=2.98; sys_platform == "win32"

@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:">
+<title>Choose your Cosmos robot</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: radial-gradient(circle at 50% 0%, #2a2f5c, #12142a 70%); color: #eef0ff; min-height: 100vh; }
+  header { text-align: center; padding: 18px 16px 4px; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: .5px; }
+  header p { margin: 6px 0 0; color: #b8bde6; font-size: 13px; }
+  #cards { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; padding: 16px; }
+  .card { width: 220px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 10px 10px 14px; text-align: center; transition: transform .2s, border-color .2s; }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .card.current { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset, 0 10px 30px rgba(0,0,0,.35); }
+  .card canvas { display: block; margin: 0 auto; background: radial-gradient(circle at 50% 70%, rgba(255,255,255,0.10), rgba(255,255,255,0) 65%); border-radius: 12px; }
+  .card h2 { margin: 6px 0 2px; font-size: 18px; color: var(--accent); }
+  .card p { margin: 0 6px 10px; font-size: 12px; color: #c8cbe8; min-height: 32px; }
+  .card button { background: var(--accent); color: #141428; font-weight: 700; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 13px; }
+  body.snap { background: transparent; }
+  body.snap header { display: none; }
+  body.snap #cards { padding: 0; }
+</style>
+</head>
+<body data-page="gallery">
+<header>
+  <h1>Choose your Cosmos robot</h1>
+  <p>Hover a robot to make it dance. Your choice switches the robot on your desktop instantly.</p>
+</header>
+<div id="cards"></div>
+<script src="dist/bundle.js"></script>
+</body>
+</html>

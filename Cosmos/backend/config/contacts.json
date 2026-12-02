@@ -1,0 +1,19 @@
+{
+  "_help": "Add people here (or just tell Cosmos: 'save Rahul's number as 98xxxxxxxx'). Phone numbers without + get DEFAULT_COUNTRY_CODE from .env.",
+  "_example": {
+    "phone": "+919800000000",
+    "email": "friend@example.com",
+    "aliases": [
+      "bestie"
+    ]
+  },
+  "Saksham Parmar": {
+    "phone": "+919418925149",
+    "email": "sakshamp922@gmail.com",
+    "aliases": [
+      "me",
+      "myself",
+      "saksham"
+    ]
+  }
+}
